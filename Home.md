@@ -26,6 +26,11 @@ A user could also define custom types. Types definitions use the annotation `@ty
 A declaration must include valid types for each parameter of the declared relation.
 
     $ Edge(x, y, c) -> string(x), string(y), int(c).
-    $ HasPet(x, p) -> string(x), Animal(p).
+    $ PetName(p, n) -> Animal(p), string(n).
 
 ## Rules
+
+A rule has two parts --a head and a body. Relations in the body act as filters combined either **conjunctively** (using `,`) or **disjunctively** (using `;`). When the body holds then the head is inferred to hold as well. Rules may (directly or indirectly) have recursion. That is, a relation used in the body may also appear in the head.
+
+    $ Path(x, y, c) <- Edge(x, y, c).
+    $ Path(x, y, c) <- Edge(x, z, c1), Path(z, y, c2), c = c1 + c2.

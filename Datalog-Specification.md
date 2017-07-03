@@ -4,15 +4,15 @@ Relations are the building blocks of a Datalog program. A **relation** is semant
 
 ## Relations
 
-The following relation represents a graph edge. It has three parameters. The first two parameters represent the two vertices being connected (with type string) while the last one represents the given weight for that edge (with type int). `x`, `company` and `wage` are variables that are bound to specific values from this relation. A relation has the semantics of a set (of entries).
+The following relation represents a graph edge. It has three parameters. The first two parameters represent the two vertices being connected (with type string) while the last one represents the given weight for that edge (with type int). `x`, `y` and `weight` are variables that are bound to specific values from this relation. A relation has the semantics of a set (of entries).
 
-    Employed(x, company, wage)
+    Edge(x, y, weight)
 
 ### Functional Relations
 
 A different syntax is used for functional relations. Such relations have two parts. A list of key parameters and a single value parameter. A functional relation has the semantics of a map. The combination of values in key positions uniquely identify the value in the value position.
 
-     DepartmentBoss[dept, branch] = boss
+     AnimalPopulation[species, region] = population
 
 ## Types
 
@@ -31,7 +31,7 @@ A user could also define custom types. Types definitions use the annotation `@ty
 
 A declaration must include valid types for each parameter of the declared relation.
 
-    Edge(x, y, c) -> string(x), string(y), int(c).
+    Edge(x, y, weight) -> string(x), string(y), int(weight).
     PetName(p, n) -> Animal(p), string(n).
 
 It is not necessary to declare every single relation. DeepDoop will **infer** types for undeclared relations based on their usage in rules.
@@ -40,8 +40,8 @@ It is not necessary to declare every single relation. DeepDoop will **infer** ty
 
 A rule has two parts --a head and a body. Relations in the body act as filters combined either **conjunctively** (using `,`) or **disjunctively** (using `;`). Relations in the body can appear negated using `!`. When the body holds then the head is inferred to hold as well. Rules may directly or indirectly use recursion. That is, a relation used in the body may also appear in the head.
 
-    Path(x, y, c) <- Edge(x, y, c).
-    Path(x, y, c) <- Edge(x, z, c1), Path(z, y, c2), c = c1 + c2.
+    Path(x, y, weight) <- Edge(x, y, weight).
+    Path(x, y, weight) <- Edge(x, z, w1), Path(z, y, w2), weight = w1 + w2.
 
 All (*see constructors below*) variables appearing in the head of a rule must be positively bound in the body. The special variable name `_` can be used for variables of no importance.
 
@@ -56,11 +56,11 @@ A Datalog engine is responsible for evaluating rules until a **fixpoint** is rea
 
 ## Aggregations
 
-Aggregate predicates can be used to infer data for a collection of entries in relations. Currently, the supported predicates are `count`, `min` and `max`.
+Aggregate predicates can be used to infer data for a collection of entries in relations. Currently, the supported predicates are `min`, `max` and `count`.
 
-    MaxOutWeight[x] = m <- agg<<m = max(c)>> Edge(x, _, c).
-    MinInWeight[x] = m <- agg<<m = min(c)>> Edge(_, x, c).
-    NumberOfOutEdgesWithMaxWeight[x] = c <- agg<<n = count()>> MaxOutWeight[x] = max, Edge(x, _, max).
+    MinEdgeWeight[x] = m <- agg<<m = min(w)>> Edge(_, x, w).
+    MaxEdgeWeight[x] = m <- agg<<m = max(w)>> Edge(x, _, w).
+    NumberOfEdgesWithMaxWeight[x] = c <- agg<<n = count()>> MaxOutWeight[x] = max, Edge(x, _, max).
 
 ## Negation/Aggregation & Recursion
 

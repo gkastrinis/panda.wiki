@@ -4,13 +4,15 @@ Relations are the building blocks of a Datalog program. A **relation** is semant
 
 ## Relations
 
-The following relation represents a graph edge. It has three parameters. The first two parameters represent the two vertices being connected (with type string) while the last one represents the given weight for that edge (with type int). `x`, `y` and `c` are variables that are bound to specific values from this relation.
+The following relation represents a graph edge. It has three parameters. The first two parameters represent the two vertices being connected (with type string) while the last one represents the given weight for that edge (with type int). `x`, `y` and `c` are variables that are bound to specific values from this relation. A relation has the semantics of a set (of entries).
 
     Edge(x, y, c)
 
 ### Functional Relations
 
+A different syntax is used for functional relations. Such relations have two parts. A list of key parameters and a single value parameter. A functional relation has the semantics of a map. The combination of values in key positions uniquely identify the value in the value position.
 
+     Foo[x,  y] = z
 
 ## Types
 
@@ -46,6 +48,10 @@ All (*see constructors below*) variables appearing in the head of a rule must be
     Connection(x, y) <- Path(x, y, _).
     IndirectConnection(x, y) <- Path(x, y, _), !Edge(x, y, _).
 
+Non-primitive types can also appear in a rule's body (but not in the head) treated as normal relations.
+
+    OwnsCat(x, c) <- OwnsPet(x, c), Cat(c).
+
 A Datalog engine is responsible for evaluating rules until a **fixpoint** is reached. A fixpoint is when no new entries can be inferred from evaluating any rule.
 
 ## Aggregations
@@ -69,7 +75,7 @@ Creating values of a user specified type is done using constructors. Constructor
     @Constructor
     boughtAPet[owner, name] = pet -> string(owner), string(name), Animal(pet).
 
-On a rule's head constructors have special semantics. A constructor is used to create a **unique** value based on the values of the key variables. For every different (`owner`, `name`) pair a unique Animal typed value is created and bound to variable `pet`. Thus, variables appearing in the value position of constructors in a rule's head need not be bound in the rule's body. The type constructed in the rule may be any valid subtype of the declared type. 
+On a rule's head constructors have special semantics. A constructor is used to create a **unique** value based on the values of the key positions. For every different (`owner`, `name`) pair a unique Animal typed value is created and bound to variable `pet`. Thus, variables appearing in the value position of constructors in a rule's head need not be bound in the rule's body. The type constructed in the rule may be any valid subtype of the declared type. 
     
     boughtAPet[owner, name] = pet new Animal, PetHasName[pet] = name <- owner = "George", name = "Tango".
     boughtAPet[owner, name] = pet new Dog, PetHasName[pet] = name <- owner = "John", name = "Ghost".
@@ -80,9 +86,10 @@ When appearing in a rule's body normal relation semantics hold.
 
 ## Components
 
+[Documentation](https://github.com/gkastrinis/deepdoop/wiki/Components)
+
 ***
 
-# lb/souffle specific
-## Refmode
-## Plan
-## Annotations
+## LB/Souffle Specific Semantics
+
+[Documentation](https://github.com/gkastrinis/deepdoop/wiki/LB-Souffle-Specific-Semantics)

@@ -1,6 +1,6 @@
 # Datalog Specification
 
-Relations are the building blocks of a Datalog program. A **relation** is semantically similar to a database table. It has a unique name and represents a collection of entries conforming to the same structure. Entries have parameters, each with a specific **type** --either primitive or user specified. Datalog programs comprise of a collection of rules. A **rule** joins various relations and infers new entries for other relations.
+Relations are the building blocks of a Datalog program. A **relation** is semantically similar to a database table. It has a unique name and represents a collection of entries conforming to the same structure. Entries have parameters, each with a specific **type** --either primitive or user-specified. Datalog programs comprise of a collection of rules. A **rule** joins various relations and infers new entries for other relations.
 
 ## Relations
 
@@ -78,7 +78,7 @@ Negated relations or aggregations are not allowed to be part of a recursive cycl
 
 ## Constructors
 
-Creating values of a user specified type is done using constructors. Constructors are special functional relations declared using the `@constructor` annotation.
+Creating values of a user-specified type is done using constructors. Constructors are special functional relations declared using the `@constructor` annotation.
 
     @Constructor
     boughtAPet[owner, name] = pet -> string(owner), string(name), Animal(pet).

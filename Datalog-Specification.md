@@ -88,8 +88,6 @@ When appearing in a rule's body normal relation semantics hold.
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/Components)
 
-***
-
 ## LB/Souffle Specific Semantics
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/LB-Souffle-Specific-Semantics)

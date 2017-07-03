@@ -54,13 +54,21 @@ Non-primitive types can also appear in a rule's body (but not in the head) treat
 
 A Datalog engine is responsible for evaluating rules until a **fixpoint** is reached. A fixpoint is when no new entries can be inferred from evaluating any rule.
 
+## Asserting Facts
+
+The simplest (but not the only) way to assert input facts is through trivial rules.
+
+    Edge("v1", "v2", 10).
+    Edge("v3", "v1", 42).
+    Edge("v1", "v4", 2).
+
 ## Aggregations
 
 Aggregate predicates can be used to infer data for a collection of entries in relations. Currently, the supported predicates are `min`, `max` and `count`.
 
     MinEdgeWeight[x] = m <- agg<<m = min(w)>> Edge(_, x, w).
     MaxEdgeWeight[x] = m <- agg<<m = max(w)>> Edge(x, _, w).
-    NumberOfEdgesWithMaxWeight[x] = c <- agg<<n = count()>> MaxOutWeight[x] = max, Edge(x, _, max).
+    NumOfEdgesWithMaxWeight[x] = c <- agg<<n = count()>> MaxEdgeWeight[x] = max, Edge(x, _, max).
 
 ## Negation/Aggregation & Recursion
 
@@ -88,6 +96,6 @@ When appearing in a rule's body normal relation semantics hold.
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/Components)
 
-## LB/Souffle Specific Semantics
+## LogiQL & Souffle Specific Semantics
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/LB-Souffle-Specific-Semantics)

@@ -56,11 +56,11 @@ A Datalog engine is responsible for evaluating rules until a **fixpoint** is rea
 
 ## Asserting Facts
 
-The simplest (but not the only) way to assert input facts is through trivial rules.
+The simplest (but not the only) way to assert input facts is through trivial rules. Those are rules with trivial bodies. The following rules use valid syntax:
 
     Edge("v1", "v2", 10).
-    Edge("v3", "v1", 42).
-    Edge("v1", "v4", 2).
+    Edge("v3", "v1", 42) <- .
+    Edge(x, y, w) <- x = "v1", y = "v4", w = 2.
 
 ## Aggregations
 

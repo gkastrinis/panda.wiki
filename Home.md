@@ -16,6 +16,8 @@ A different syntax is used for functional relations. Such relations have two par
 
      AnimalPopulation[species, region] = population
 
+`AnimalPopulation["Dragon", "Greece"] = 1` and `AnimalPopulation["Dragon", "Greece"] = 7`
+
 ## Types
 
 The following primitive types are supported:

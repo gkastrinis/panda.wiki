@@ -12,11 +12,14 @@ The following relation represents a graph edge. It has three parameters. The fir
 
 ### Functional Relations
 
-A different syntax is used for functional relations. Such relations have two parts. A list of key parameters and a single value parameter. A functional relation has the semantics of a map. The combination of values in key positions uniquely identify the value in the value position.
+A different syntax is used for functional relations. Such relations have two parts. A list of key parameters and a single value parameter.
 
      AnimalPopulation[species, region] = population
 
-`AnimalPopulation["Dragon", "Greece"] = 1` and `AnimalPopulation["Dragon", "Greece"] = 7`
+A functional relation has the semantics of a map. The combination of values in key positions uniquely identify the value in the value position. This implicit functional constraint will not allow the following two entries to co-exist at the same time.
+
+     AnimalPopulation["Dragon", "Greece"] = 1
+     AnimalPopulation["Dragon", "Greece"] = 7
 
 ## Types
 

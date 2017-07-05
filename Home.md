@@ -125,4 +125,4 @@ Annotations that apply to declarations can also appear in block syntax. The prov
 
 ## LogiQL & Souffle Specific Semantics
 
-[Documentation](https://github.com/gkastrinis/deepdoop/wiki/LB-Souffle-Specific-Semantics)
+[Documentation](https://github.com/gkastrinis/deepdoop/wiki/LogiQL-&-Souffle-Specific-Semantics)

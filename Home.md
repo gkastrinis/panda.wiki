@@ -70,7 +70,8 @@ Aggregate predicates can be used to infer data for a collection of entries in re
 
     MinEdgeWeight[x] = m <- agg<<m = min(w)>> Edge(_, x, w).
     MaxEdgeWeight[x] = m <- agg<<m = max(w)>> Edge(x, _, w).
-    NumOfEdgesWithMaxWeight[x] = c <- agg<<n = count()>> MaxEdgeWeight[x] = max, Edge(x, _, max).
+    NumOfEdgesWithMaxWeight[x] = c <-
+        agg<<n = count()>> MaxEdgeWeight[x] = max, Edge(x, _, max).
 
 ## Negation/Aggregation & Recursion
 
@@ -87,12 +88,17 @@ Creating values of a user-specified type is done using constructors. Constructor
 
 On a rule's head constructors have special semantics. A constructor is used to create a **unique** value based on the values of the key positions. For every different (`owner`, `name`) pair a unique Animal typed value is created and bound to variable `pet`. Thus, variables appearing in the value position of constructors in a rule's head need not be bound in the rule's body. The type constructed in the rule may be any valid subtype of the declared type. 
     
-    boughtAPet[owner, name] = pet new Animal, PetHasName[pet] = name <- owner = "George", name = "Tango".
-    boughtAPet[owner, name] = pet new Dog, PetHasName[pet] = name <- owner = "John", name = "Ghost".
+    boughtAPet[owner, name] = pet new Animal,
+    PetHasName[pet] = name <- owner = "George", name = "Tango".
+    
+    boughtAPet[owner, name] = pet new Dog,
+    PetHasName[pet] = name <- owner = "John", name = "Ghost".
 
 When appearing in a rule's body normal relation semantics hold.
 
-    HasTwoPets(owner) <- boughtAPet[owner, _] = pet1, boughtAPet[owner, _] = pet2, pet1 != pet2.
+    HasTwoPets(owner) <-
+        boughtAPet[owner, _] = pet1,
+        boughtAPet[owner, _] = pet2, pet1 != pet2.
 
 ## Components
 

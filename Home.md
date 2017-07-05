@@ -105,6 +105,20 @@ When appearing in a rule's body normal relation semantics hold.
         boughtAPet[owner, _] = pet1,
         boughtAPet[owner, _] = pet2, pet1 != pet2.
 
+## Annotation Blocks
+
+Annotations that apply to declarations can also appear in block syntax. The provided annotations will apply accumulatively to every declaration inside the block.
+
+    @Type, @Output {
+        Cat
+        PersianCat -> Cat
+    }
+
+    @Type {
+        Bird -> Animal
+        @Output Eagle -> Bird
+    }
+
 ## Components
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/Components)

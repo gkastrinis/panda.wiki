@@ -6,13 +6,13 @@ Certain features are specific to the targeting language. Datalog programs are al
 
 ### Refmode
 
-The `@constructor` annotation can be parameterized in order to declare a refmode relation. The following Datalog snippet
+The `@constructor` annotation can be parameterized in order to declare a refmode relation. The following **Datalog** snippet
 
     @Constructor(refmode=true)
     tref[x] = y -> string(x), T(y).
     Bar(x, y) <- Foo(_, x), tref[x] = y.
 
-is equivalent to the following LogiQL snippet
+is equivalent to the following **LogiQL** snippet
 
     T(y), tref(y:x) -> string(x).
     lang:entity(`T).
@@ -22,11 +22,18 @@ is equivalent to the following LogiQL snippet
 
 ### Functional Relations
 
-In general, functional relations impose a constraint on the variable in the value position. Given the following example
+In general, functional relations impose a constraint on the variable in the value position. However, this constraint cannot be enforced when the target language is **Souffle**. In that setup, functional relations simply act as normal ones. 
 
-    AnimalPopulation[species, region] = population
+### Input/Output Annotations
 
-a single pair of (`species`, `region`) should only have a single `population` value. But, such constraints cannot be enforced when the target language is Souffle. In that setup, `AnimalPopulation` is a normal relation 
+Input and output relations are supported through appropriate annotations.
+
+    @Input Edge(x, y, w) -> string(x), string(y), string(w).
+    @Output Path(x, y, w) -> string(x), string(y), string(w).
 
 ### Plan Annotation
-### Input/Output Annotations
+
+Rule plans are supported through the (currently primitive) appropriate annotation.
+
+    @Plan(val = "1:(1,2), 2:(1,2)")
+    Planned(x) <- Foo(_, x), Bar(x).

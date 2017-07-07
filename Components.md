@@ -78,7 +78,9 @@ P2(x) <- Step2:P2(x).
 
 ## External Relations
 
-Components can refer to addition relations that originate from outside the component in two ways. First, using global relations which are not declared in a component. And second, using relations that are declared in previous components in the pipeline.
+Components can refer to relations that originate from outside the component in two ways. First, mention global relations which are not declared in a component but in global space. And second, mention relations that are declared in previous components in the pipeline.
+
+### From global space
 
 In the first case, relations are used without any additional indication. DeepDoop employs a simple heuristic to identify relations declared inside the component and ones that originate from global space. If a relation either has a declaration inside the current component or it appears in the head of a rule, then it is assumed to originate in this component. Otherwise, it is assumed to be a global relation.
 
@@ -102,4 +104,47 @@ T1:W(x) <- T1:Q(x), x > 42.
 T1:R(x) <- P(x), T1:W(x).
 ```
 
-In the second case, relations are explicitly annotated to originate from previous components. This is achieved through the `@ext` suffix in the name of the relation.
+### From previous components
+
+In the second case, relations are explicitly annotated to originate from previous components. This is achieved through the `@ext` suffix in the name of the relation. In such scenarios special rules are auto-generated to propagate data.
+
+```
+Q(10).
+Q(20).
+Q(30).
+
+component First {
+    P(x) <- Q(x), x > 10.
+}
+as Step1
+
+component Second {
+    P(42).
+}
+as Step2
+
+component Third {
+    P(x) <- Q(x), !P@ext(x).
+}
+as Step3
+
+Step1 {*} -> Step3
+Step2 {*} -> Step3
+Step3 {*} -> .
+```
+
+The above snippet is equivalent to the following
+
+```
+Q(10).
+Q(20).
+Q(30).
+
+Step1:P(x) <- Q(x), x > 10.
+Step2:P(42).
+Step3:P(x) <- Q(x), Step3:P:__eXt(x).
+
+Step3:P:__eXt(x) <- Step1:P(x).
+Step3:P:__eXt(x) <- Step2:P(x).
+P(X) <- Step3:P(x).
+```

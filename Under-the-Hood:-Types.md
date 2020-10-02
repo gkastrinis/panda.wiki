@@ -44,7 +44,15 @@ In the snippet above there are two type hierarchies---the one starting from `T1`
 2. Every type in the same hierarchy must have the same structure in order to enable polymorphism. The structure comprises of a selector record, i.e. only one part is non-nil at a time. Each part in the record represents a constructor type (from (1)). The order is not strictly defined but it is consistent throughout the transformations.
 
 ```
-.type __SYS_TYPE__T1 = [v0:__SYS_TYPE_con1, v1:__SYS_TYPE_con2, v2:__SYS_TYPE_T1_byStr, v3:__SYS_TYPE_con3, v4:__SYS_TYPE_con4, v5:__SYS_TYPE_con5, v6:__SYS_TYPE_con6, v7:__SYS_TYPE_con7]
+.type __SYS_TYPE__T1 = [
+	v0:__SYS_TYPE_con1,
+	v1:__SYS_TYPE_con2,
+	v2:__SYS_TYPE_T1_byStr,
+	v3:__SYS_TYPE_con3,
+	v4:__SYS_TYPE_con4,
+	v5:__SYS_TYPE_con5,
+	v6:__SYS_TYPE_con6,
+	v7:__SYS_TYPE_con7]
 ```
 
 3. For every type, a new relation is generated in order to keep entries of that type.
@@ -77,5 +85,7 @@ Finally, the code above using the T1 hierarchy is transformed as follows
 
 ```
 .decl P(v0:symbol, v1:__SYS_TYPE__T1) // string x T4
-P("Hello", [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]), con6("Hello", 42, [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]), T4([nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]) :- 1=1.
+P("Hello", [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]),
+con6("Hello", 42, [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]),
+T4([nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]) :- 1=1.
 ```

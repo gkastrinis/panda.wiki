@@ -184,10 +184,6 @@ Planned(x) <- Foo(_, x), Bar(x)
 ```
 
 
-## Components
+## Templates
 
-[Documentation](https://github.com/gkastrinis/deepdoop/wiki/Components)
-
-## Souffle Specific Semantics
-
-[Documentation](https://github.com/gkastrinis/deepdoop/wiki/LogiQL-&-Souffle-Specific-Semantics)
+[Documentation](https://github.com/gkastrinis/deepdoop/wiki/Templates)

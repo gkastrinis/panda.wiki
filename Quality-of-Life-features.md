@@ -89,6 +89,6 @@ transitiveGT(x, y) <-
 
 ## DOT Dependency Graph
 
-An additional artifact of the compilation process is a `DOT` file that describes the dependency graph of the given Datalog program. An example is the following.
+An additional artifact of the compilation process is a `DOT` file that describes the dependency graph of the given Datalog program. An example graph produced from the test file `t13-templates1.pnd` is the following.
 
 ![](https://github.com/gkastrinis/panda/blob/master/src/test/resources/t13-templates1-DOTgraph.png)

@@ -42,7 +42,7 @@ The annotation `@inline` enables the declaration of inline relations. The relati
 @inline Foo(x, y) <- P(x, z), Q(z, y), a = x + 1, y > a, Bar(a)
 @inline Bar(r) <- P(_, r), P(r, _)
 
-R(x, a) <- Foo(x, x), P(_, x), a = x*2
+R1(x, a) <- Foo(x, x), P(_, x), a = x*2
 R2(b, a) <- Foo(a, b), P(_, b), a = b*2
 R3(c) <- Foo(a, b), P(a, c), Foo(b, c)
 ```
@@ -50,13 +50,25 @@ R3(c) <- Foo(a, b), P(a, c), Foo(b, c)
 The above is equivalent to the following
 
 ```
-R(x, x * 2) :- P(x, ?v1), Q(?v1, x), ?v3 = x + 1, x > ?v3, P(_, ?v3), P(?v3, _), P(_, x).
+R1(x, x * 2) :- P(x, ?v1), Q(?v1, x), ?v3 = x + 1, x > ?v3, P(_, ?v3), P(?v3, _), P(_, x).
 R2(b, a) :- P(a, ?v1), Q(?v1, b), ?v3 = a + 1, b > ?v3, P(_, ?v3), P(?v3, _), P(_, b), a = b * 2.
 R3(c) :- P(a, ?v1), Q(?v1, b), ?v3 = a + 1, b > ?v3, P(_, ?v3), P(?v3, _), P(a, c), P(b, ?v1), Q(?v1, c), ?v3 = b + 1, c > ?v3, P(_, ?v3), P(?v3, _).
 ```
 
-
 ## Constants
 
+The annotation `@constant` enables the declaration of constant relations. The single, primitive value of the relation replaces every usage of the relation's name.
+
+```
+@constant MAX_LEN(3)
+
+P(x) <- Len(x), x <= MAX_LEN
+```
+
+The above is equivalent to the following
+
+```
+P(x) :- Len(x), x <= 3.
+```
 
 ## Free Text Relations

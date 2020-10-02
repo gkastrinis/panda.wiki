@@ -168,7 +168,7 @@ catColor(c, color) : Cat, string
 Similarly, the `@output` annotation will generate an output file `HasTwoPets.csv`. Currently, there is not support for changing the default filename.
 
 
-### Souffle
+# Souffle
 
 ## Functional Relations
 

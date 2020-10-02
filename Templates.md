@@ -1,4 +1,4 @@
-Templates are blocks of Datalog code that can be instantiated multiple times and connect with other template instantiations. They provide a way to split a Datalog program into module-like parts. Template code can only see parts of the environment that are passed as parameters to the template during instantiation. On the opposite direction, template code is visible to anyone on the outside.
+Templates are blocks of Datalog code that can be instantiated multiple times and connect with other template instantiations. They provide a way to split a Datalog program into **module-like** parts. Template code can only see parts of the environment that are passed as parameters to the template during instantiation. On the opposite direction, template code is visible to anyone on the outside.
 
 ## Declaration
 
@@ -39,7 +39,7 @@ Instantiations of components happen using the `as` keyword.
 Simple as Step1, Step2
 ```
 
-Instantiating a component has the semantics of cloning every Datalog clause it contains, differentiating them with the instantiation id as a prefix. In the above snippet, instantiating component `Simple` as `Step1` is semantically equivalent to the following
+Instantiating a component has the semantics of cloning every Datalog clause it contains, differentiating them by qualifying them with the instantiation id. In the above snippet, instantiating component `Simple` as `Step1` is semantically equivalent to the following
 
 ```
 Step1.Z(x) : int
@@ -53,7 +53,7 @@ Step2.Q(x) <- Step2.Z(x), Step2.P(x)
 
 ## Parameters
 
-Templates may access code from other instantiations through their parameters.
+Templates may access code from other instantiations through their **parameters**.
 
 ```
 template Base <X> {
@@ -98,3 +98,20 @@ Test<_> as T1
 Bar(x, y) : int, T1.Animal
 @type Cat : T1.Animal
 ```
+
+In general, template code is **read-only** for the outside world. Relations and types can be used in other places, but no outside declarations or rules are allowed to inject anything to a template. For instance the following are invalid.
+
+```
+template Simple {
+	Z(x) : int
+	P(x) : string
+	Q(x) <- Z(x), P(x)
+}
+
+Simple as S1
+
+@type S1.Animal // ERROR
+S1.P(x) <- Z(x) // ERROR
+```
+
+Specifically, the `@output` annotation is allowed to appear in global scope while referring to a relation declared in a template.

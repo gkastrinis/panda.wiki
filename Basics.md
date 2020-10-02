@@ -1,8 +1,6 @@
-![](https://github.com/gkastrinis/deepdoop/blob/master/deepdoop-logo.png)
-
 # Datalog Specification
 
-Relations are the building blocks of a Datalog program. A **relation** is semantically similar to a database table. It has a unique name and represents a collection of entries conforming to the same structure. Entries have parameters, each with a specific **type** --either primitive or user-specified. Datalog programs comprise of a collection of rules. A **rule** joins various relations and infers new entries for other relations.
+Relations are the building blocks of a Datalog program. A **relation** is semantically similar to a database table. It has a unique name and represents a collection of entries conforming to the same structure. Entries have parameters, each with a specific **type**---either primitive or user-specified. Datalog programs comprise of a collection of rules. A **rule** joins various relations and infers new entries for other relations.
 
 ## Relations
 
@@ -35,7 +33,7 @@ A user could also define custom types. Types definitions use the annotation `@ty
 
 ```
 @type Animal
-@Type Dog -> Animal
+@Type Dog : Animal
 ```
 
 ## Declarations
@@ -43,44 +41,43 @@ A user could also define custom types. Types definitions use the annotation `@ty
 A declaration must include valid types for each parameter of the declared relation.
 
 ```
-Edge(x, y, weight) -> string(x), string(y), int(weight).
-PetName(p, n) -> Animal(p), string(n).
+Edge(x, y, weight) : string, string, int
+PetName(p, n) : Animal, string
 ```
 
-It is not necessary to declare every single relation. DeepDoop will **infer** types for undeclared relations based on their usage in rules.
+It is not necessary to declare every single relation. **paNda** will **infer** types for undeclared relations based on their usage in rules.
 
 ## Rules
 
-A rule has two parts --a head and a body. Relations in the body act as filters combined either **conjunctively** (using `,`) or **disjunctively** (using `;`). Relations in the body can appear negated using `!`. When the body holds then the head is inferred to hold as well. Rules may directly or indirectly use recursion. That is, a relation used in the body may also appear in the head.
+A rule has two parts---a head and a body. Relations in the body act as filters combined either **conjunctively** (using `,`) or **disjunctively** (using `;`). Relations in the body can appear negated using `!`. When the body holds then the head is inferred to be true as well. Rules may directly or indirectly use recursion. That is, a relation used in the body may also appear in the head.
 
 ```
-Path(x, y, weight) <- Edge(x, y, weight).
-Path(x, y, weight) <- Edge(x, z, w1), Path(z, y, w2), weight = w1 + w2.
+Path(x, y, weight) <- Edge(x, y, weight)
+Path(x, y, weight) <- Edge(x, z, w1), Path(z, y, w2), weight = w1 + w2
 ```
 
 All (*see constructors below*) variables appearing in the head of a rule must be positively bound in the body. The special variable name `_` can be used for variables of no importance.
 
 ```
-Connection(x, y) <- Path(x, y, _).
-IndirectConnection(x, y) <- Path(x, y, _), !Edge(x, y, _).
+Connection(x, y) <- Path(x, y, _)
+IndirectConnection(x, y) <- Path(x, y, _), !Edge(x, y, _)
 ```
 
 Non-primitive types can also appear in a rule's body (but not in the head) treated as normal relations.
 
 ```
-OwnsCat(x, c) <- OwnsPet(x, c), Cat(c).
+OwnsCat(x, c) <- OwnsPet(x, c), Cat(c)
 ```
 
-A Datalog engine is responsible for evaluating rules until a **fixpoint** is reached. A fixpoint is when no new entries can be inferred from evaluating any rule.
+A Datalog engine is responsible for evaluating rules until a **fixpoint** is reached. A fixpoint is reached when no new entries can be inferred from the evaluation of rules.
 
 ## Asserting Facts
 
 The simplest (but not the only) way to assert input facts is through trivial rules. Those are rules with trivial bodies. The following rules use valid syntax:
 
 ```
-Edge("v1", "v2", 10).
-Edge("v3", "v1", 42) <- .
-Edge(x, y, w) <- x = "v1", y = "v4", w = 2.
+Edge("v1", "v2", 10)
+Edge(x, y, w) <- x = "v1", y = "v4", w = 2
 ```
 
 ## Aggregations
@@ -127,26 +124,10 @@ HasTwoPets(owner) <-
     boughtAPet[owner, _] = pet2, pet1 != pet2.
 ```
 
-## Annotation Blocks
-
-Annotations that apply to declarations can also appear in block syntax. The provided annotations will apply accumulatively to every declaration inside the block.
-
-```
-@Type, @Output {
-    Cat
-    PersianCat -> Cat
-}
-
-@Type {
-    Bird -> Animal
-    @Output Eagle -> Bird
-}
-```
-
 ## Components
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/Components)
 
-## LogiQL & Souffle Specific Semantics
+## Souffle Specific Semantics
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/LogiQL-&-Souffle-Specific-Semantics)

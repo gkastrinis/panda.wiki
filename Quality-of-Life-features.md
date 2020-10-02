@@ -72,3 +72,17 @@ P(x) :- Len(x), x <= 3.
 ```
 
 ## Free Text Relations
+
+There is support for an alternative form for relations through free text. Such alternatives are declared with the `@text` annotation
+
+```
+@text GT(x, y) <- { number x greaterThan y }
+number 1 greaterThan 0
+GT(4, 3)
+
+lessThanOrEqual(x, y) <- GT(y, x)
+
+transitiveGT(x, y) <-
+   number x greaterThan z,
+   number z greaterThan y
+```

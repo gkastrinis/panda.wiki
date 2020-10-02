@@ -71,3 +71,11 @@ template Core <T, G> : Base <G>  {
 ```
 
 In the snippet above, `T` and `G` are parameters of template `Core` that abstractly refer to other instantiated templates. Relations and types from those parameters are accessed via qualifying them with the parameter name (e.g. `G.Q`).
+
+Parameter passing happens during template instantiation. As a convention, the global scope can also be passed as a template parameter with the name `_`.
+
+```
+Base<_> as S1
+Simple as S2
+Core<S2, _> as S3
+```

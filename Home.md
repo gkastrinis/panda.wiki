@@ -165,8 +165,23 @@ The above will generate code that expects by default to find two input files, `C
 catColor(c, color) : Cat, string
 ```
 
-Similarly, the `output` annotation will generate an output file `HasTwoPets.csv`. Currently, there is not support for changing the default filename.
+Similarly, the `@output` annotation will generate an output file `HasTwoPets.csv`. Currently, there is not support for changing the default filename.
 
+
+### Souffle
+
+## Functional Relations
+
+In general, functional relations impose a constraint on the variable in the value position. However, this constraint cannot be enforced when the target language is **Souffle**. In that setup, functional relations simply act as normal ones. 
+
+## Plan Annotation
+
+Rule plans are supported through the (currently primitive) appropriate annotation.
+
+```
+@Plan(val = "1:(1,2), 2:(1,2)")
+Planned(x) <- Foo(_, x), Bar(x)
+```
 
 
 ## Components

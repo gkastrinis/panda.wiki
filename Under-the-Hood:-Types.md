@@ -42,17 +42,31 @@ In the snippet above there are two type hierarchies---the one starting from `T1`
 2. Every type in the same hierarchy must have the same structure in order to enable polymorphism. The structure comprises of a selector record, i.e. only one part is non-nil at a time. Each part in the record represents a constructor type (from (1)). The order is not strictly defined but it is consistent throughout the transformations.
 
 ```
-
+.type __SYS_TYPE__T1 = [v0:__SYS_TYPE_con1, v1:__SYS_TYPE_con2, v2:__SYS_TYPE_T1_byStr, v3:__SYS_TYPE_con3, v4:__SYS_TYPE_con4, v5:__SYS_TYPE_con5, v6:__SYS_TYPE_con6, v7:__SYS_TYPE_con7]
 ```
 
 3. For every type, a new relation is generated in order to keep entries of that type.
 
 ```
-
+.decl T1(v0:__SYS_TYPE__T1) // T1
+.decl T2(v0:__SYS_TYPE__T1) // T2
+.decl T3(v0:__SYS_TYPE__T1) // T3
+.decl T4(v0:__SYS_TYPE__T1) // T4
+.decl F1(v0:__SYS_TYPE__F1) // F1
+.decl con1(v0:symbol, v1:__SYS_TYPE__T1) // string x T1
+.decl con2(v0:number, v1:__SYS_TYPE__T1) // int x T1
+.decl con3(v0:symbol, v1:symbol, v2:__SYS_TYPE__T1) // string x string x T2
+.decl con4(v0:number, v1:number, v2:__SYS_TYPE__T1) // int x int x T3
+.decl con5(v0:number, v1:symbol, v2:symbol, v3:__SYS_TYPE__T1) // int x string x string x T3
+.decl con6(v0:symbol, v1:number, v2:__SYS_TYPE__T1) // string x int x T4
+.decl con7(v0:number, v1:__SYS_TYPE__T1) // int x T4
+.decl T1_byStr(v0:symbol, v1:__SYS_TYPE__T1) // string x T1
 ```
 
 4. Additionally, rules are generate to propagate entries from subtypes to supertypes.
 
 ```
-
+T1(v0) :- T2(v0).
+T1(v0) :- T3(v0).
+T3(v0) :- T4(v0).
 ```

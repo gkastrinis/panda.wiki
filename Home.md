@@ -6,13 +6,17 @@ Relations are the building blocks of a Datalog program. A **relation** is semant
 
 The following relation represents a graph edge. It has three parameters. The first two parameters represent the two vertices being connected (with type string) while the last one represents the given weight for that edge (with type int). `x`, `y` and `weight` are variables that are bound to specific values from this relation. A relation has the semantics of a set (of entries).
 
-    Edge(x, y, weight)
+```
+Edge(x, y, weight)
+```
 
 ### Functional Relations
 
 A different syntax is used for functional relations. Such relations have two parts. A list of key parameters and a single value parameter.
 
-    AnimalPopulation[species, region] = population
+```
+AnimalPopulation[species, region] = population
+```
 
 A functional relation has the semantics of a map. The combination of values in key positions uniquely identify the value in the value position. This implicit functional constraint will not allow the following two entries to co-exist at the same time.
 

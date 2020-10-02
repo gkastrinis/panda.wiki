@@ -187,7 +187,3 @@ Rule plans are supported through the (currently primitive) appropriate annotatio
 Planned(x) <- Foo(_, x), Bar(x)
 ```
 
-
-## Templates
-
-[Documentation](https://github.com/gkastrinis/deepdoop/wiki/Templates)

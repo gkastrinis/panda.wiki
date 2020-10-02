@@ -109,17 +109,17 @@ Creating values of a user-specified type is done using constructors. Constructor
 
 ```
 @Constructor
-boughtAPet[owner, name] = pet -> string(owner), string(name), Animal(pet).
+boughtAPet[owner, name] = pet : string, string, Animal
 ```
 
-On a rule's head constructors have special semantics. A constructor is used to create a **unique** value based on the values of the key positions. For every different (`owner`, `name`) pair a unique Animal typed value is created and bound to variable `pet`. Thus, variables appearing in the value position of constructors in a rule's head need not be bound in the rule's body. The type constructed in the rule may be any valid subtype of the declared type. 
+On a rule's head constructors have special semantics and syntax. A constructor is used to create a **unique** value based on the values of the key positions. For every different (`owner`, `name`) pair a unique Animal typed value is created and is bound to variable `pet`. Thus, variables appearing in the value position of constructors in a rule's head need not be bound in the rule's body. The type constructed in the rule may be any valid subtype of the declared type. 
     
 ```
 boughtAPet[owner, name] = pet new Animal,
-PetHasName[pet] = name <- owner = "George", name = "Tango".
-    
-boughtAPet[owner, name] = pet new Dog,
-PetHasName[pet] = name <- owner = "John", name = "Ghost".
+hasAnimal(owner, pet) <- owner = "Mary", name = "Max"
+
+boughtAPet[owner, name] = pet new Cat,
+hasCat(owner, pet) <- owner = "John", name = "Maxinne"
 ```
 
 When appearing in a rule's body normal relation semantics hold.

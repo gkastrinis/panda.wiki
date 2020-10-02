@@ -108,3 +108,42 @@ F1([[[nil, nil, nil, nil, nil, nil, ["World", 10], nil], "World"], nil]),
 con6("World", 10, [nil, nil, nil, nil, nil, nil, ["World", 10], nil]),
 T4([nil, nil, nil, nil, nil, nil, ["World", 10], nil]) :- 1=1.
 ```
+
+## Type Optimization
+
+Assume a simple snippet defining a type.
+
+```
+num(x) : int
+
+@type Shape
+Q(x) : Shape
+Q(@"567") <- num(42)
+```
+
+As already discussed, the normal transformation for that code would be the following
+
+```
+.decl num(v0:number) // int
+.decl Q(v0:__SYS_TYPE__Shape) // Shape
+.decl Shape_byStr(v0:symbol, v1:__SYS_TYPE__Shape) // string x Shape
+.decl Shape(v0:__SYS_TYPE__Shape) // Shape
+.type __SYS_TYPE_Shape_byStr = [v0:symbol]
+.type __SYS_TYPE__Shape = [v0:__SYS_TYPE_Shape_byStr]
+Q(v0) :- num(42), Shape_byStr("567", v0).
+```
+
+Such simple type hierarchies can be simplified by an additional argument to the `@type` annotation.
+
+```
+@type(opt=true) Shape
+```
+
+This results in the following optimized code
+
+```
+.decl num(v0:number) // int
+.decl Q(v0:symbol) // Shape
+.decl Shape(v0:symbol) // Shape
+Q("567") :- num(42).
+```

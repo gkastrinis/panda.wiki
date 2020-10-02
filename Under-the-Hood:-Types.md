@@ -81,11 +81,30 @@ T1(v0) :- T3(v0).
 T3(v0) :- T4(v0).
 ```
 
-Finally, the code above using the T1 hierarchy is transformed as follows
+Finally, the rest of the code using the T1 hierarchy is transformed as follows
 
 ```
 .decl P(v0:symbol, v1:__SYS_TYPE__T1) // string x T4
+
 P("Hello", [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]),
 con6("Hello", 42, [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]),
 T4([nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]) :- 1=1.
+```
+
+Similarly to the above, the core using the F1 hierarchy is transformed as follows
+
+```
+.type __SYS_TYPE_concon = [v0:__SYS_TYPE__T1, v1:symbol]
+.type __SYS_TYPE_F1_byStr = [v0:symbol]
+
+.type __SYS_TYPE__F1 = [v0:__SYS_TYPE_concon, v1:__SYS_TYPE_F1_byStr]
+
+.decl F1(v0:__SYS_TYPE__F1) // F1
+.decl concon(v0:__SYS_TYPE__T1, v1:symbol, v2:__SYS_TYPE__F1) // T4 x string x F1
+.decl F1_byStr(v0:symbol, v1:__SYS_TYPE__F1) // string x F1
+
+concon([nil, nil, nil, nil, nil, nil, ["World", 10], nil], "World", [[[nil, nil, nil, nil, nil, nil, ["World", 10], nil], "World"], nil]),
+F1([[[nil, nil, nil, nil, nil, nil, ["World", 10], nil], "World"], nil]),
+con6("World", 10, [nil, nil, nil, nil, nil, nil, ["World", 10], nil]),
+T4([nil, nil, nil, nil, nil, nil, ["World", 10], nil]) :- 1=1.
 ```

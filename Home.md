@@ -1,6 +1,6 @@
 # Datalog Specification
 
-Relations are the building blocks of a Datalog program. A **relation** is semantically similar to a database table. It has a unique name and represents a collection of entries conforming to the same structure. Entries have parameters, each with a specific **type**---either primitive or user-specified. Datalog programs comprise of a collection of rules. A **rule** joins various relations and infers new entries for other relations.
+Relations are the building blocks of a Datalog program. A **relation** is semantically similar to a database table. It has a unique name and represents a collection of entries conforming to the same structure. Entries have parameters, each with a specific **type**---either primitive or user-specified. Datalog programs comprise of a collection of rules. A **rule** joins various relations and infers new entries for other relations. The Datalog engine is responsible for evaluating rules until a **fixpoint** is reached---that is until no new entries can be inferred from the evaluation of rules.
 
 ## Relations
 
@@ -56,20 +56,19 @@ Path(x, y, weight) <- Edge(x, y, weight)
 Path(x, y, weight) <- Edge(x, z, w1), Path(z, y, w2), weight = w1 + w2
 ```
 
-All (*see constructors below*) variables appearing in the head of a rule must be positively bound in the body. The special variable name `_` can be used for variables of no importance.
+All (\**see constructors below*) variables appearing in the head of a rule must be positively bound in the body. The special variable name `_` can be used for variables of no importance.
 
 ```
 Connection(x, y) <- Path(x, y, _)
 IndirectConnection(x, y) <- Path(x, y, _), !Edge(x, y, _)
 ```
 
-Non-primitive types can also appear in a rule's body (but not in the head) treated as normal relations.
+Non-primitive types can also appear in a rule's body (but not in the head) and are treated as normal relations.
 
 ```
 OwnsCat(x, c) <- OwnsPet(x, c), Cat(c)
 ```
 
-A Datalog engine is responsible for evaluating rules until a **fixpoint** is reached. A fixpoint is reached when no new entries can be inferred from the evaluation of rules.
 
 ## Asserting Facts
 
@@ -82,20 +81,27 @@ Edge(x, y, w) <- x = "v1", y = "v4", w = 2
 
 ## Aggregations
 
-Aggregate predicates can be used to infer data for a collection of entries in relations. Currently, the supported predicates are `min`, `max` and `count`.
+Aggregate predicates can be used to infer data for a collection of entries in relations. Currently, the supported predicates are `count`, `min`, `max` and `sum`.
 
 ```
-MinEdgeWeight[x] = m <- agg<<m = min(w)>> Edge(_, x, w).
-MaxEdgeWeight[x] = m <- agg<<m = max(w)>> Edge(x, _, w).
-NumOfEdgesWithMaxWeight[x] = c <-
-    agg<<n = count()>> MaxEdgeWeight[x] = max, Edge(x, _, max).
+EdgesFrom(x, c) <- c = count() { Edge(x, _, _) }
+MaxWeight(w) <- w = max(weight) { Edge(x, _, weight), MultipleOut(x) }
+TotalWeightFrom(x, s) <- s = sum(weight) { Edge(x, _, weight) }
 ```
 
 ## Negation/Aggregation & Recursion
 
 Negated relations or aggregations are not allowed to be part of a recursive cycle. The following are not valid rules.
 
-    // examples
+```
+P(x) <- Foo(x), !Bar(x)
+Q(x) <- P(x), x > 10
+Bar(x) <- Foo(x), Q(x)
+```
+or
+```
+Bar(x) <- x = count() { P(_) }
+```
 
 ## Constructors
 

@@ -16,7 +16,7 @@ Assume the following complex type hierarchy.
 @constructor con6[x, y] = z : string, int, T4
 @constructor con7[x] = y : int, T4
 
-foo(x, z), con6[x, y] = z new T4 <- x = "Hello", y = 42
+P(x, z), con6[x, y] = z new T4 <- x = "Hello", y = 42
 
 @type F1
 @constructor concon[x, y] = z : T4, string, F1
@@ -73,8 +73,9 @@ T1(v0) :- T3(v0).
 T3(v0) :- T4(v0).
 ```
 
-Finally, the rule above using the T1 hierarchy is transformed as follows
+Finally, the code above using the T1 hierarchy is transformed as follows
 
 ```
-foo("Hello", [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]), con6("Hello", 42, [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]), T4([nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]) :- 1=1.
+.decl P(v0:symbol, v1:__SYS_TYPE__T1) // string x T4
+P("Hello", [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]), con6("Hello", 42, [nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]), T4([nil, nil, nil, nil, nil, nil, ["Hello", 42], nil]) :- 1=1.
 ```

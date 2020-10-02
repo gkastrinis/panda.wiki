@@ -86,3 +86,9 @@ transitiveGT(x, y) <-
    number x greaterThan z,
    number z greaterThan y
 ```
+
+## DOT Dependency Graph
+
+An additional artifact of the compilation process is a `DOT` file that describes the dependency graph of the given Datalog program. An example is the following.
+
+![](https://github.com/gkastrinis/panda/blob/master/src/test/resources/t13-templates1-DOTgraph.png)

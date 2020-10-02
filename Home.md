@@ -145,6 +145,29 @@ All declared types that are the roots of the hierarchy also provide a default co
 Animal:byStr["Clio"] = clio new Cat
 ```
 
+## Input / Output
+
+Input and output relations are supported through appropriate annotations.
+
+```
+@type Animal
+@type @input Cat : Animal
+
+@input catAge(c, age) : Cat, int
+
+@output HasTwoPets
+```
+
+The above will generate code that expects by default to find two input files, `Cat.facts` and `catAge.facts`, when running the program. The `@input` annotation supports arguments to change the expected filename as well as the delimiter being used.
+
+```
+@input(filename="catColor.csv", delimiter="@")
+catColor(c, color) : Cat, string
+```
+
+Similarly, the `output` annotation will generate an output file `HasTwoPets.csv`. Currently, there is not support for changing the default filename.
+
+
 
 ## Components
 

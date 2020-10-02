@@ -130,6 +130,22 @@ HasTwoPets(owner) <-
     boughtAPet[owner, _] = pet2, pet1 != pet2.
 ```
 
+Multiple constructors can be declared for the same type.
+
+```
+@constructor
+gaveBirth[parent, order] = child : Animal, int, Animal
+
+gaveBirth[maxinne, 1] = tom new Cat <- hasAnimal("John", maxinne)
+```
+
+All declared types that are the roots of the hierarchy also provide a default constructor `<Type_Name>:byStr`
+
+```
+Animal:byStr["Clio"] = clio new Cat
+```
+
+
 ## Components
 
 [Documentation](https://github.com/gkastrinis/deepdoop/wiki/Components)

@@ -72,7 +72,7 @@ template Core <T, G> : Base <G>  {
 
 In the snippet above, `T` and `G` are parameters of template `Core` that abstractly refer to other instantiated templates. Relations and types from those parameters are accessed via qualifying them with the parameter name (e.g. `G.Q`).
 
-Parameter passing happens during template instantiation. As a convention, the global scope can also be passed as a template parameter with the name `_`.
+Parameter passing happens during template instantiation. As a convention, the **global scope** can also be passed as a template parameter with the name `_`.
 
 ```
 Base<_> as S1
@@ -114,4 +114,9 @@ Simple as S1
 S1.P(x) <- Z(x) // ERROR
 ```
 
-Specifically, the `@output` annotation is allowed to appear in global scope while referring to a relation declared in a template.
+An exception is the `@output` annotation that is allowed to appear in global scope while referring to a relation declared in a template.
+
+```
+Simple as S1, S2, S3, S4
+@output S3.Q
+```

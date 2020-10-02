@@ -22,18 +22,38 @@ hunts(tom, jerry) <- Animal:Tom(tom), Animal:Jerry(jerry)
 
 ## Smart Literals
 
-Instead of using the default constructor in a rule's body, there is also support for a shorthand smart literal. The following are equivalent.
+Instead of using the default constructor in a rule's body, there is also support for a shorthand smart literal.
 
 ```
 tomAge(age) <- Animal:byStr["tom"] = t, catAge(t, age)
 ```
 
+The above is equivalent to the following
+
 ```
 tomAge(age) <- catAge(@"tom", age)
 ```
 
-
 ## Inline Relations
+
+The annotation `@inline` enables the declaration of inline relations. The relation's body is inlined in every usage place after an appropriate variable renaming to avoid conflicts.
+
+```
+@inline Foo(x, y) <- P(x, z), Q(z, y), a = x + 1, y > a, Bar(a)
+@inline Bar(r) <- P(_, r), P(r, _)
+
+R(x, a) <- Foo(x, x), P(_, x), a = x*2
+R2(b, a) <- Foo(a, b), P(_, b), a = b*2
+R3(c) <- Foo(a, b), P(a, c), Foo(b, c)
+```
+
+The above is equivalent to the following
+
+```
+R(x, x * 2) :- P(x, ?v1), Q(?v1, x), ?v3 = x + 1, x > ?v3, P(_, ?v3), P(?v3, _), P(_, x).
+R2(b, a) :- P(a, ?v1), Q(?v1, b), ?v3 = a + 1, b > ?v3, P(_, ?v3), P(?v3, _), P(_, b), a = b * 2.
+R3(c) :- P(a, ?v1), Q(?v1, b), ?v3 = a + 1, b > ?v3, P(_, ?v3), P(?v3, _), P(a, c), P(b, ?v1), Q(?v1, c), ?v3 = b + 1, c > ?v3, P(_, ?v3), P(?v3, _).
+```
 
 
 ## Constants

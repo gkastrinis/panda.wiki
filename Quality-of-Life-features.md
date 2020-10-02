@@ -73,7 +73,7 @@ P(x) :- Len(x), x <= 3.
 
 ## Free Text Relations
 
-There is support for an alternative form for relations through free text. Such alternatives are declared with the `@text` annotation
+There is support for an alternative form of relations through free text. Such alternatives are declared with the `@text` annotation
 
 ```
 @text GT(x, y) <- { number x greaterThan y }

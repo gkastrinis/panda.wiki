@@ -20,8 +20,17 @@ Here `Tom("tom")` generates a singleton, unary relation named `Animal:Tom` that 
 hunts(tom, jerry) <- Animal:Tom(tom), Animal:Jerry(jerry)
 ```
 
-
 ## Smart Literals
+
+Instead of using the default constructor in a rule's body, there is also support for a shorthand smart literal. The following are equivalent.
+
+```
+tomAge(age) <- Animal:byStr["tom"] = t, catAge(t, age)
+```
+
+```
+tomAge(age) <- catAge(@"tom", age)
+```
 
 
 ## Inline Relations

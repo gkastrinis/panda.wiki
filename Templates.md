@@ -99,7 +99,7 @@ Bar(x, y) : int, T1.Animal
 @type Cat : T1.Animal
 ```
 
-In general, template code is **read-only** for the outside world. Relations and types can be used in other places, but no outside declarations or rules are allowed to inject anything to a template. For instance the following are invalid.
+In general, template code is **read-only** for the outside world. Relations and types can be used in other places, but no outside declarations or rules are allowed to inject anything to a template. The following rule for relation `W` is valid.
 
 ```
 template Simple {
@@ -107,9 +107,12 @@ template Simple {
 	P(x) : string
 	Q(x) <- Z(x), P(x)
 }
-
 Simple as S1
+W(x) <- S1.Q(x)
+```
+But the following are invalid usages.
 
+```
 @type S1.Animal // ERROR
 S1.P(x) <- Z(x) // ERROR
 ```

@@ -79,3 +79,22 @@ Base<_> as S1
 Simple as S2
 Core<S2, _> as S3
 ```
+
+## Misc
+
+Types have similar behavior to relations. They can be referred via template parameters, and types declared in a template are visible to the outside world.
+
+```
+@type Shape
+
+template Test<B> {
+	Z(x) <- B.Q(x)
+	@Type Animal
+	@type Circle : A.Shape
+	ZZ(x, y) : int, A.Shape
+}
+Test<_> as T1
+
+Bar(x, y) : int, T1.Animal
+@type Cat : T1.Animal
+```

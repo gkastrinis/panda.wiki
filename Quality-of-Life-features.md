@@ -89,6 +89,19 @@ transitiveGT(x, y) <-
 
 ## DOT Dependency Graph
 
-An additional artifact of the compilation process is a `DOT` file that describes the dependency graph of the given Datalog program. An example graph produced from the test file `t13-templates1.pnd` is the following.
+An additional artifact of the compilation process is a `DOT` file that describes the dependency graph of the given Datalog program. An example graph produced from the test file `t13-templates1.pnd` is the following. A quick legend is the following:
+
+* Dark red squares denote template declarations (e.g., `Core`)
+* Dark red dashed arrows denote that the source extends the destination (e.g., `CoreA` extends `Core`)
+* Orange octagons denote template instantiations (e.g., `S3`)
+* Dark red edges denote template instantiation (e.g., `S3` instantiating `First`)
+* Orange arrows denote parameter dependencies (e.g., `S3` is a parameter of `S5`)
+* Gray rounded squares display the contents of an instantiated template (e.g., `S5`)
+* Light blue circles denote relations (e.g., `P3` in the square of `S5`)
+* Black arrows denote rule dependencies (e.g., relation `P3` appears in a rule body for relation `M`)
+* Red arrows denote negated dependencies (e.g., relation `W` appears negated in rule body for relation `M`)
+* Purple arrows denote aggregation dependencies
+* Yellow diamonds denote relations from another template (e.g., `S3.Z`)
+* Yellow dashed arrows denote the actual relation that a qualified relation refers to (e.g., `S3.Z` refers to `Z` from template `S3`)
 
 ![](https://github.com/gkastrinis/panda/blob/master/src/test/resources/t13-templates1-DOTgraph.png)

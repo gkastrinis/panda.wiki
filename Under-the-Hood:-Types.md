@@ -147,3 +147,27 @@ This results in the following optimized code
 .decl Shape(v0:symbol) // Shape
 Q("567") :- num(42).
 ```
+
+## No Default Constructor
+
+It is possible to remove the default constructor (`<Root Type>:byStr`) in a complex hierarchy by an additional argument to the `@type` annotation.
+
+```
+@Type(noDefault=true) Fruit
+@type Apple : Fruit
+@constructor byId[x] = a : int, Fruit
+
+byId[42] = a new Apple
+```
+
+The snippet above results in the following code
+
+```
+.decl byId(v0:number, v1:__SYS_TYPE__Fruit) // int x Fruit
+.decl Fruit(v0:__SYS_TYPE__Fruit) // Fruit
+.decl Apple(v0:__SYS_TYPE__Fruit) // Apple
+.type __SYS_TYPE_byId = [v0:number]
+.type __SYS_TYPE__Fruit = [v0:__SYS_TYPE_byId]
+byId(42, [[42]]), Apple([[42]]) :- 1=1.
+Fruit(v0) :- Apple(v0).
+```

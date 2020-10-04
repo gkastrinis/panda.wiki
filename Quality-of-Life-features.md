@@ -102,6 +102,6 @@ An additional artifact of the compilation process is a `DOT` file that describes
 * Red arrows denote negated dependencies (e.g., relation `W` appears negated in rule body for relation `M`)
 * Purple arrows denote aggregation dependencies
 * Yellow diamonds denote relations from another template (e.g., `S3.Z`)
-* Yellow dashed arrows denote the actual relation that a qualified relation refers to (e.g., `S3.Z` refers to `Z` from template `S3`)
+* Yellow dashed arrows denote the actual relation that a qualified relation refers to (e.g., `S3.Z` refers to `Z` from `S3`)
 
 ![](https://github.com/gkastrinis/panda/blob/master/src/test/resources/t13-templates1-DOTgraph.png)

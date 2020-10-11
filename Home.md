@@ -174,6 +174,20 @@ Similarly, the `@output` annotation will generate an output file `HasTwoPets.csv
 
 # Souffle
 
+## String Concatenation
+
+The operator `+` is overloaded to support string concatenation between strings and/or numbers. The following snippet
+
+```
+myStr(x) <- x = "[" + "abc" + ", " + a + b + "]", nums(a), nums(b)
+```
+
+will generate the following code
+
+```
+myStr(cat(cat(cat(cat(cat("[", "abc"), ", "), to_string(a)), to_string(b)), "]")) :- nums(a), nums(b).
+```
+
 ## Functional Relations
 
 In general, functional relations impose a constraint on the variable in the value position. However, this constraint cannot be enforced when the target language is **Souffle**. In that setup, functional relations simply act as normal ones. 

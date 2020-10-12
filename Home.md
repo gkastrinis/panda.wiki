@@ -172,8 +172,6 @@ catColor(c, color) : Cat, string
 Similarly, the `@output` annotation will generate an output file `HasTwoPets.csv`. Currently, there is not support for changing the default filename.
 
 
-# Souffle
-
 ## String Concatenation
 
 The operator `+` is overloaded to support string concatenation between strings and/or numbers. The following snippet
@@ -182,11 +180,36 @@ The operator `+` is overloaded to support string concatenation between strings a
 myStr(x) <- x = "[" + "abc" + ", " + a + b + "]", nums(a), nums(b)
 ```
 
-will generate the following code
+will generate the following (souffle) code
 
 ```
 myStr(cat(cat(cat(cat(cat("[", "abc"), ", "), to_string(a)), to_string(b)), "]")) :- nums(a), nums(b).
 ```
+
+## String to Ordinal Numbers
+
+Each string is internally associated to an ordinal number. It is possible to get a hold to that number representation through the unary operator `#`. **This is not equivalent to a lexicographic ordering.** For semantics purposes, each ordinal number is arbitrarily, but uniquely, assign to each string value. The following code snippet
+
+```
+strID(x) <- myStr(y), x = #y
+strID(x) <- x = #"abcd"
+strID(#y) <- myStr2(x, y), #x < #y
+strID(x) <- x = # ("abc" + "def")
+strID(x) <- x = #(a + b), myStr(a), nums(b)
+```
+
+will generate the following (souffle) code
+
+```
+strID(ord(y)) :- myStr(y).
+strID(ord("abcd")) :- 1=1.
+strID(ord(y)) :- myStr2(x, y), ord(x) < ord(y).
+strID(ord((cat("abc", "def")))) :- 1=1.
+strID(ord((cat(a, to_string(b))))) :- myStr(a), nums(b).
+```
+
+
+# Souffle
 
 ## Functional Relations
 

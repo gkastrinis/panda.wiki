@@ -24,7 +24,7 @@ The core of the type inference functionality is found in the [TypeInferenceTrans
 
 ## Meet and Join Operations
 
-* `meet(type1, type2)`: For inferring a type *in* a rule body, approximate by assuming all relations are used conjunctively. Therefore, infer the lowest type in the hierarchy (type-lattice) that is present. Since there is no multiple subtyping, one of the types must be the lowest one
+* `meet(type1, type2)`: For inferring a type *in* a rule body, approximate by assuming all relations are used conjunctively. Therefore, infer the lowest type in the hierarchy (type-lattice) that is present. Since there is no multiple subtyping, either one of the types must be the lowest one
 
 E.g., if the first parameter of relation is typed as `Cat`, and it used in `P(x)` with `x` being of type `PersianCat`, then `meet` returns `PersianCat`. Is `x` is of type `Dog` then an error is reported
 
